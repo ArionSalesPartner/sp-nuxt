@@ -80,7 +80,6 @@
                 v-for="(image, index) in vehicle.images"
                 :key="index"
                 :src="image"
-                cover
               ></v-carousel-item>
             </v-carousel>
           </v-card>

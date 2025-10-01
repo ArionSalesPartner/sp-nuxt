@@ -113,8 +113,9 @@ export const mockVehicles = [
         imageCount: 12,
         images: [
             'https://www.peugeot.ro/content/dam/peugeot/master/b2c/our-range/showroom/3008/2023-new-e-3008-/mobile/3008-ALLUREEV_M.jpg?imwidth=768',
-            'https://images.drive.com.au/driveau/image/upload/c_fill,f_auto,g_auto,h_1080,q_auto:eco,w_1920/v1/cms/uploads/sgqkmdswtg2gzrglzfvg',
-            'https://www.autocar.co.uk/sites/autocar.co.uk/files/images/car-reviews/first-drives/legacy/3008-rt-2023-0003.jpg'
+            'https://carupdater.com/carlibrary/armstrongprestige/large/999727345_01.jpg',
+            'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Peugeot_e-3008_Automesse_Ludwigsburg_2024_IMG_1537.jpg/1200px-Peugeot_e-3008_Automesse_Ludwigsburg_2024_IMG_1537.jpg',
+            'https://www.dubicars.com/images/43635c/w_1300x760/al-sayed-khamis-br-3/96d5346f-74e1-41fc-9eb6-be0429c44473.jpg',
         ],
         hasSpecialOffer: false,
         description: "This sophisticated 2023 PEUGEOT 3008 GT Line represents the pinnacle of French SUV design. Powered by an efficient 2.0L BlueHDi diesel engine producing 177 HP with AWD capability, it delivers commanding performance with remarkable fuel efficiency. The premium GT Line trim adds sporty elegance to this versatile family SUV, making every journey memorable.",
@@ -203,7 +204,11 @@ export const mockVehicles = [
         imageCount: 6,
         images: [
             'https://www.peugeot.co.uk/content/dam/peugeot/master/b2c/our-range/showroom/208/2024-06-new-208-white-label/new-208-hybride-ice-white-label/208_ALLURE.png?imwidth=768',
-            'https://cdn.motor1.com/images/mgl/G33OQW/s3/peugeot-208-2024.jpg'
+            'https://i.ytimg.com/vi/KS8QIipw7Uo/maxresdefault.jpg',
+            'https://i.ytimg.com/vi/rWHbNSkhyVU/maxresdefault.jpg',
+            'https://static.eldiario.es/clip/c5a63df4-457d-48a0-8d10-94b2cc543f98_16-9-discover-aspect-ratio_default_0.jpg'
+
+
         ],
         hasSpecialOffer: true,
         description: "With its impressive electriDiscover urban sophistication in this dynamic 2024 PEUGEOT 208 Allure. This stylish hatchback combines eye-catching design with impressive efficiency, featuring a spirited 1.2L PureTech engine that delivers 100 HP while maintaining exceptional fuel economy. Perfect for city driving and beyond, it offers premium features typically found in larger vehicles.",
@@ -287,12 +292,14 @@ export const mockVehicles = [
         vin: 'VF3MRFHUXPS345678',
         stockCode: 'PEU20235008GTP',
         power: 225,
-        image: 'https://images.carexpert.com.au/resize/960/-/cms/v1/media/2022-10-2023-peugeot-5008-gt-sportcolours-3.jpg',
+        image: 'https://m.atcdn.co.uk/vms/media/39ea919aa59b44c39857f2fb8302f555.jpg',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Peugeot_2021_logo.svg/200px-Peugeot_2021_logo.svg.png',
         imageCount: 10,
         images: [
-            'https://images.carexpert.com.au/resize/960/-/cms/v1/media/2022-10-2023-peugeot-5008-gt-sportcolours-3.jpg',
-            'https://www.motortrend.com/uploads/2023/01/2024-Peugeot-5008-exterior-1.jpg'
+            'https://m.atcdn.co.uk/vms/media/39ea919aa59b44c39857f2fb8302f555.jpg',
+            'https://i.ytimg.com/vi/rvvviHg966U/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBoUzRq31pmMCeQooWMUEEvTFLMog',
+            'https://web21st.imgix.net/assets/images/new-vehicles/peugeot/peugeot-2008-suv-2024-gt-premium-nera-black.png?w=600&auto=format'
+
         ],
         hasSpecialOffer: false,
         description: "Embrace versatility and innovation with this 2023 PEUGEOT 5008 GT Premium plug-in hybrid. This 7-seater SUV masterfully combines a powerful 225 HP hybrid system with luxurious amenities and exceptional space. With 59km of pure electric range and AWD confidence, it's the ultimate family vehicle for those who refuse to compromise on performance or efficiency.",
@@ -376,13 +383,15 @@ export const mockVehicles = [
         vin: 'VF3LREHXXMS456789',
         stockCode: 'PEU2022508ST',
         power: 160,
-        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTY_h80K5f64U_fss_xgxESwntu8VLt30Srvg&s',
+        image: 'https://www.peugeot.ro/content/dam/peugeot/master/b2c/our-range/showroom/new-508/mobile/508_ALLURE_TRIM_M.jpg?imwidth=768',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Peugeot_2021_logo.svg/200px-Peugeot_2021_logo.svg.png',
         imageCount: 9,
         description: "This elegant 2022 PEUGEOT 508 Style redefines the executive sedan with its striking fastback silhouette and refined driving dynamics. The powerful 2.0L BlueHDi diesel engine delivers 160 HP with impressive efficiency, while the sophisticated interior and advanced technology create a premium driving environment that rivals German competitors.",
         images: [
-            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTY_h80K5f64U_fss_xgxESwntu8VLt30Srvg&s',
-            'https://www.topgear.com/sites/default/files/cars-car/image/2023/01/508_peugeot_sport_engineered.jpg'
+            'https://www.peugeot.ro/content/dam/peugeot/master/b2c/our-range/showroom/new-508/mobile/508_ALLURE_TRIM_M.jpg?imwidth=768',
+            'https://www.topgear.com/sites/default/files/2023/10/508_UK_2023_EXT4.jpg',
+            'https://ireland.apollo.olxcdn.com/v1/files/md2tnrczl4152-AUTOVITRO/image;s=644x461',
+            'https://www.panorica.com/sites/default/files/first-image-gallery/Peugeot-508-2023-008.webp'
         ],
         hasSpecialOffer: true,
         specifications: [
@@ -470,7 +479,8 @@ export const mockVehicles = [
         imageCount: 12,
         images: [
             'https://www.peugeot.ro/content/dam/peugeot/master/b2c/our-range/showroom/3008/2023-new-e-3008-/mobile/3008-ALLUREEV_M.jpg?imwidth=768',
-            'https://media.autoexpress.co.uk/image/private/s--X-WVjvBW--/f_auto,t_content-image-full-desktop@1/v1621952545/autoexpress/2021/05/Peugeot%203008%202021-7.jpg'
+            'https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6Imgzc3NudG4zeG5xNi1BVVRPVklUUk8iLCJ3IjpbeyJmbiI6InE3bXo1M2JpZnB6ay1BVVRPVklUUk8iLCJzIjoiMTYiLCJhIjoiMCIsInAiOiIxMCwtMTAifV19.6Oy0b9OS5EVSDUbpygXkEFMxvyOsUvBj7qSKp4DNODk/image;s=5120x0;q=80',
+            'https://upload.wikimedia.org/wikipedia/commons/e/ed/Peugeot_e-3008_Automesse_Ludwigsburg_2024_IMG_1537.jpg'
         ],
         hasSpecialOffer: false,
         description: "Step into comfort and style with this 2021 PEUGEOT 3008 Allure. Featuring a responsive 1.6L PureTech turbo engine producing 180 HP, this crossover SUV delivers spirited performance with smooth automatic transmission. The innovative i-Cockpit design and comprehensive safety features make it an ideal choice for families seeking adventure without sacrificing practicality.",
