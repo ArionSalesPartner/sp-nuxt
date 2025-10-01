@@ -23,6 +23,7 @@ export interface Vehicle {
     images: string[],
     hasSpecialOffer?: boolean,
     description: string,
+    engine_capacity: string,
     specifications: VehicleSpecifications[],
     overview: {
         body_type: string,

@@ -12,7 +12,7 @@
           class="vehicle-card"
           elevation="2"
           hover
-          @click="$emit('view-details', vehicle.id)"
+          @click="$emit('view-details', Number(vehicle.id))"
         >
           <!-- Vehicle Image with Logo -->
           <div class="position-relative">
@@ -102,13 +102,16 @@
                 <v-icon size="small" class="mr-1">mdi-car-shift-pattern</v-icon>
                 <span class="text-body-2">{{ vehicle.drivetrain }}</span>
               </div>
+              <div class="spec-item">
+                <v-icon size="small" class="mr-2">mdi-horseshoe</v-icon>
+                <span class="text-body-2 font-weight-medium">{{ vehicle.power }} HP</span>
+              </div>
+              <div class="spec-item">
+                <v-icon size="small" class="mr-2">mdi-engine</v-icon>
+                <span class="text-body-2 font-weight-medium">{{ vehicle.engine_capacity }} HP</span>
+              </div>
             </div>
 
-            <!-- Power -->
-            <div class="d-flex align-center mb-3">
-              <v-icon size="small" class="mr-2">mdi-engine</v-icon>
-              <span class="text-body-2 font-weight-medium">{{ vehicle.power }} HP</span>
-            </div>
           </v-card-text>
 
           <v-card-actions class="px-4 pb-4">
@@ -128,38 +131,8 @@
 </template>
 
 <script setup lang="ts">
-interface Vehicle {
-  id: number
-  brand: string
-  model: string
-  trim: string
-  type: string
-  year: number
-  mileage: number
-  fuelType: string
-  transmission: string
-  price: number
-  originalPrice: number | null
-  certified: boolean
-  drivetrain: string
-  vin: string
-  stockCode: string
-  power: number
-  image: string
-  logo: string
-  imageCount: number
-  images: string[]
-  description: string
-  hasSpecialOffer: boolean
-  specifications: Array<{ label: string; value: string }>
-  overview: Record<string, any>
-  engine: Record<string, any>
-  transmissionDetails: Record<string, any>
-  dimensions_capacity: Record<string, any>
-  efficency: Record<string, any>
-  premum_features: string[]
-  comfort_safety: string[]
-}
+import type { Vehicle } from '~/types/vehicle/vehicle';
+
 
 interface Props {
   vehicles?: Vehicle[]

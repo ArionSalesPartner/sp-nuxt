@@ -137,7 +137,6 @@ const email = ref('')
 
 const handleSubmit = () => {
   if (email.value) {
-    console.log('Newsletter subscription:', email.value)
     // Add your newsletter subscription logic here
     email.value = ''
   }

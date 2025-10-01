@@ -1,17 +1,19 @@
 <template>
   <v-card class="vehicle-card" elevation="2" rounded="lg">
-    <div class="vehicle-card__content">
-      <!-- Left side: Image -->
-      <div class="vehicle-card__image-wrapper">
-        <v-img
-          :src="vehicle.image"
-          :alt="vehicle.model"
-          height="100%"
-          cover
-          class="vehicle-card__image"
-        >
-          <!-- Badges overlay -->
-          <div class="vehicle-card__badges">
+    <v-row no-gutters class="vehicle-card__content">
+      <!-- Vehicle Image Section -->
+      <v-col cols="12" md="4">
+        <div class="vehicle-card__image-wrapper">
+          <v-img
+            :src="vehicle.image"
+            :alt="vehicle.model"
+            height="280"
+            cover
+            class="vehicle-card__image"
+          />
+
+          <!-- Top badges overlay -->
+          <div class="vehicle-card__overlay-badges">
             <v-chip
               v-if="vehicle.hasSpecialOffer"
               color="primary"
@@ -22,7 +24,7 @@
             </v-chip>
             <v-chip
               v-if="vehicle.imageCount"
-              color="grey-darken-3"
+              color="grey-darken-4"
               size="small"
               prepend-icon="mdi-camera"
               class="font-weight-medium"
@@ -38,91 +40,121 @@
               {{ vehicle.year }}
             </v-chip>
           </div>
-        </v-img>
-      </div>
-
-      <!-- Middle: Main Info -->
-      <v-card-text class="vehicle-card__main pa-4">
-        <!-- Vehicle Type -->
-        <div class="text-caption text-blue-darken-1 mb-1">
-          {{ vehicle.type }}
         </div>
+      </v-col>
 
-        <!-- Model and Trim -->
-        <div class="d-flex align-center mb-2">
-          <v-img
-            src="/svg/peugeot.svg"
-            alt="Peugeot"
-            max-width="32"
-            max-height="32"
-            contain
-            class="mr-2"
-          />
-          <h3 class="text-h6 font-weight-bold">
-            {{ vehicle.trim }}
-          </h3>
-        </div>
-
-        <!-- Vehicle specs -->
-        <div class="d-flex align-center text-body-2 text-grey-darken-1 mb-3 flex-wrap">
-          <div class="d-flex align-center mr-3 mb-1">
-            <v-icon size="small" class="mr-1">mdi-speedometer</v-icon>
-            {{ vehicle.mileage.toLocaleString() }} km
-          </div>
-          <div class="d-flex align-center mr-3 mb-1">
-            <v-icon size="small" class="mr-1">mdi-ev-station</v-icon>
-            {{ vehicle.fuelType }}
-          </div>
-          <div class="d-flex align-center mb-1">
-            <v-icon size="small" class="mr-1">mdi-car-shift-pattern</v-icon>
-            {{ vehicle.transmission }}
-          </div>
-        </div>
-
-        <!-- Price -->
-        <div class="mb-3">
-          <div class="d-flex align-center text-h5 font-weight-bold primary--text mb-1">
-            <v-icon left size="x-small">mdi-currency-eur</v-icon>
-            <span>{{ vehicle.price.toLocaleString() }}</span>
-          </div>
-          <div class="text-caption text-grey-darken-1">
-            VAT included
-          </div>
-        </div>
-
-        <!-- CTA Button -->
-
-        <v-btn
-          color="primary"
-          variant="outlined"
-          append-icon="mdi-arrow-right"
-          class="view-details-btn"
-          :to="`/vehicles/${vehicle.id}`"
-        >
-          View details
-        </v-btn>
-      </v-card-text>
-
-      <!-- Right side: Specifications -->
-      <div class="vehicle-card__specs">
-        <div class="specs-container">
-          <div class="specs-list">
-            <div 
-              v-for="(spec, index) in vehicle.specifications" 
-              :key="index"
-              class="spec-item"
-            >
-              <div class="spec-label text-caption text-grey-darken-1">
-                {{ spec.label }}
+      <!-- Vehicle Info Section -->
+      <v-col cols="12" md="8">
+        <div class="vehicle-card__info">
+         <div class="d-flex flex-column img-section">
+              <img
+                :src="'/svg/peugeot.svg'"
+                alt="Peugeot"
+                width="40"
+                height="40"
+              />
+              <div class="mt-2">
+                <h3 class="text-h6 font-weight-bold mb-0">
+                  {{ vehicle.trim }}
+                </h3>
               </div>
-              <div class="spec-value text-body-2 font-weight-medium">
-                {{ spec.value }}
+            </div>
+          <div class="vehicle-card__top-section">
+            <!-- Left: Logo and Title -->
+         
+
+               <!-- Specs Grid -->
+          <div class="vehicle-card__specs-grid">
+            <div class="spec-item">
+              <v-icon size="24" color="grey-darken-1">mdi-gas-station</v-icon>
+              <div class="spec-content">
+                <div class="spec-label">Fuel type</div>
+                <div class="spec-value">{{ vehicle.fuelType }}</div>
+              </div>
+            </div>
+
+            <div class="spec-item">
+              <v-icon size="24" color="grey-darken-1">mdi-car-shift-pattern</v-icon>
+              <div class="spec-content">
+                <div class="spec-label">Transmission</div>
+                <div class="spec-value">{{ vehicle.transmission }}</div>
+              </div>
+            </div>
+
+            <div class="spec-item">
+              <v-icon size="24" color="grey-darken-1">mdi-engine</v-icon>
+              <div class="spec-content">
+                <div class="spec-label">Engine Capacity</div>
+                <div class="spec-value">{{ vehicle.engine_capacity }}</div>
+              </div>
+            </div>
+
+            <div class="spec-item">
+              <v-icon size="24" color="grey-darken-1">mdi-horseshoe</v-icon>
+              <div class="spec-content">
+                <div class="spec-label">Power</div>
+                <div class="spec-value">{{ vehicle.power }} HP</div>
+              </div>
+            </div>
+
+            <div class="spec-item">
+              <v-icon size="24" color="grey-darken-1">mdi-speedometer</v-icon>
+              <div class="spec-content">
+                <div class="spec-label">Mileage (km)</div>
+                <div class="spec-value">{{ vehicle.mileage.toLocaleString() }} km</div>
+              </div>
+            </div>
+
+            <div class="spec-item">
+              <v-icon size="24" color="grey-darken-1">mdi-calendar</v-icon>
+              <div class="spec-content">
+                <div class="spec-label">Model year</div>
+                <div class="spec-value">{{ vehicle.year }}</div>
               </div>
             </div>
           </div>
+
+            <!-- Right: Pricing and Button -->
+            <div class="vehicle-card__pricing">
+              <div class="text-caption text-grey-darken-1 mb-1">Monthly rate</div>
+              <div class="text-h6 font-weight-bold mb-3">396 EUR</div>
+
+            <div class="price-section mb-4">
+                <div class="d-flex align-center mb-2">
+                <v-icon color="primary" class="mr-2" :class="{'text-error': vehicle.hasSpecialOffer}">mdi-currency-eur</v-icon>
+                <span class="current-price" :class="{'text-error': vehicle.hasSpecialOffer}">{{ vehicle.price.toLocaleString() }}</span>
+                </div>
+                <div v-if="vehicle.originalPrice" class="original-price mb-2">
+                {{ vehicle.originalPrice.toLocaleString() }}
+                </div>
+                <div class="price-note text-grey-darken-1">
+                Price (VAT included) deductible
+                </div>
+            </div>
+
+              <!-- <div class="d-flex align-center  text-h5 font-weight-bold primary--text mb-1">
+                <v-icon size="small" class="mr-1">mdi-currency-eur</v-icon>
+                <span>{{ vehicle.price.toLocaleString() }}</span>
+              </div>
+              <div class="text-caption text-grey-darken-1 mb-3">VAT included</div> -->
+
+              <v-btn
+                color="primary"
+                variant="outlined"
+                append-icon="mdi-arrow-right"
+                block
+                class="view-details-btn"
+                :to="`/vehicles/${vehicle.id}`"
+              >
+                View details
+              </v-btn>
+            </div>
+          </div>
+
+       
         </div>
-      </div>
-    </div>
+      </v-col>
+    </v-row>
   </v-card>
 </template>
 
@@ -141,156 +173,169 @@ defineProps<Props>()
 .vehicle-card {
   transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
   overflow: hidden;
-  height: 280px;
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12) !important;
   }
 
   &__content {
-    display: flex;
     height: 100%;
   }
 
   &__image-wrapper {
     position: relative;
     overflow: hidden;
-    width: 450px;
-    flex-shrink: 0;
+    height: 100%;
+    background: linear-gradient(to bottom right, #f8f9fa, #e9ecef);
   }
 
   &__image {
     transition: transform 0.3s ease-in-out;
-    height: 100%;
 
     .vehicle-card:hover & {
       transform: scale(1.05);
     }
   }
 
-  &__badges {
+  &__overlay-badges {
     position: absolute;
     top: 12px;
     left: 12px;
     display: flex;
-    flex-wrap: wrap;
     gap: 8px;
-    z-index: 1;
+    z-index: 2;
   }
 
-  &__main {
-    flex: 1;
+  &__info {
+    padding: 20px 24px;
+    height: 100%;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    gap: 20px;
+
+        .img-section {
+            width: 200px;
+        }
+  }
+
+  &__top-section {
+    display: flex;
     justify-content: space-between;
-    min-width: 280px;
+    align-items: flex-start;
+    width: 100%;
+    gap: 20px;
   }
 
-  &__specs {
-    width: 240px;
-    background: linear-gradient(to bottom, #fafafa, #f5f5f5);
-    border-left: 1px solid rgba(0, 0, 0, 0.08);
-    padding: 20px;
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
+  &__pricing {
+    text-align: right;
+    min-width: 200px;
   }
-}
 
-.specs-container {
-  width: 100%;
-}
-
-.specs-list {
-  display: flex;
-  flex-direction: column;
-//   gap: 12px;
+  &__specs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    height: 80%;
+  }
 }
 
 .spec-item {
   display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.spec-content {
+  display: flex;
   flex-direction: column;
   gap: 2px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-
-  &:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
+  min-width: 0;
 }
 
 .spec-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .spec-value {
-  color: #1a1a1a;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(var(--v-theme-primary));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .primary--text {
   color: rgb(var(--v-theme-primary)) !important;
 }
 
-.view-details-btn {
-    text-transform: none;
-    font-weight: 500;
-    border-width: 2px !important;
-    max-width: 200px;
-    
-    &:hover {
-        background-color: rgba(var(--v-theme-primary), 0.1) !important;
+.price-section {
+    .current-price {
+        font-size: 2rem;
+        font-weight: 700;
+        color: rgb(var(--v-theme-primary));
     }
+
+    .original-price {
+        font-size: 1.1rem;
+        text-decoration: line-through;
+        color: #999;
+    }
+
+    .price-note {
+        font-size: 0.875rem;
+    }
+}
+
+.view-details-btn {
+  text-transform: none;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+
+  &:hover {
+    background-color: rgba(var(--v-theme-primary), 0.08);
+  }
 }
 
 /* Responsive adjustments */
-@media (max-width: 1200px) {
-  .vehicle-card {
-    &__specs {
-      width: 200px;
-      padding: 16px;
-    }
-  }
-}
-
 @media (max-width: 960px) {
   .vehicle-card {
-    height: auto;
-    
-    &__content {
-      flex-direction: column;
-    }
-
     &__image-wrapper {
-      width: 100%;
-      height: 200px;
+      height: 240px;
     }
 
-    &__specs {
-      width: 100%;
-      border-left: none;
-      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    &__top-section {
+      flex-direction: column;
+      gap: 16px;
     }
-  }
 
-  .specs-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
+    &__pricing {
+      text-align: left;
+      width: 100%;
+    }
 
-  .spec-item {
-    border-bottom: none;
-    padding-bottom: 0;
+    &__specs-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
   }
 }
 
 @media (max-width: 600px) {
-  .specs-list {
-    grid-template-columns: 1fr;
+  .vehicle-card {
+    &__info {
+      padding: 16px;
+    }
+
+    &__specs-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
   }
 }
 </style>

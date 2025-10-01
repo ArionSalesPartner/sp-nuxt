@@ -1,5 +1,5 @@
 <template>
-    <v-container  class="pa-0">
+    <v-container fluid  class="pa-0">
       <!-- Header Section -->
       <div class="details-header">
         <h1 class="vehicle-title">{{ vehicle.brand }} {{ vehicle.trim }}</h1>
@@ -71,7 +71,7 @@
           <v-card elevation="2" rounded="lg" class="mb-4">
             <v-carousel
               v-model="currentImage"
-              height="500"
+              height="510"
               show-arrows="hover"
               hide-delimiter-background
               class="vehicle-carousel"
@@ -107,18 +107,43 @@
           <v-card elevation="2" rounded="lg" class="pricing-card sticky-card">
             <v-card-text class="pa-6">
               <!-- Price -->
-              <div class="price-section mb-4">
-                <div class="d-flex align-center mb-2">
-                  <v-icon color="primary" class="mr-2" :class="{'text-error': vehicle.hasSpecialOffer}">mdi-currency-eur</v-icon>
-                  <span class="current-price" :class="{'text-error': vehicle.hasSpecialOffer}">{{ vehicle.price.toLocaleString() }}</span>
+              <div class="price-wrapper">
+                <div class="price-section mb-4">
+                    <div class="d-flex align-center mb-2">
+                    <v-icon color="primary" class="mr-2" :class="{'text-error': vehicle.hasSpecialOffer}">mdi-currency-eur</v-icon>
+                    <span class="current-price" :class="{'text-error': vehicle.hasSpecialOffer}">{{ vehicle.price.toLocaleString() }}</span>
+                    </div>
+                    <div v-if="vehicle.originalPrice" class="original-price mb-2">
+                    {{ vehicle.originalPrice.toLocaleString() }}
+                    </div>
+                    <div class="price-note text-grey-darken-1">
+                    Price (VAT included) deductible
+                    </div>
                 </div>
-                <div v-if="vehicle.originalPrice" class="original-price mb-2">
-                   {{ vehicle.originalPrice.toLocaleString() }}
-                </div>
-                <div class="price-note text-grey-darken-1">
-                  Price (VAT included) deductible
+                <!-- Additional Actions -->
+                <div class="additional-actions">
+                    <v-btn
+                    variant="text"
+                    color="primary"
+                    prepend-icon="mdi-file-pdf-box"
+                    size="small"
+                    @click="handleDownloadPDF"
+                    >
+                    Download PDF
+                    </v-btn>
+                    <v-btn
+                    variant="text"
+                    color="primary"
+                    prepend-icon="mdi-share-variant"
+                    size="small"
+                    @click="handleShare"
+                    >
+                    Share
+                    </v-btn>
                 </div>
               </div>
+                    <v-divider class="my-4"></v-divider>
+
 
               <v-divider class="my-4"></v-divider>
 
@@ -159,15 +184,23 @@
                 </div>
 
                 <div v-if="vehicle.drivetrain" class="spec-row mt-3">
-                  <div class="spec-item full-width">
-                    <v-icon size="small" color="primary">mdi-car-4wd</v-icon>
-                    <div class="spec-content">
-                      <div class="spec-label">Drivetrain</div>
-                      <div class="spec-value">{{ vehicle.drivetrain }}</div>
+                    <div class="spec-item full-width">
+                        <v-icon size="small" color="primary">mdi-car</v-icon>
+                        <div class="spec-content">
+                        <div class="spec-label">Drivetrain</div>
+                        <div class="spec-value">{{ vehicle.drivetrain }}</div>
+                        </div>
                     </div>
-                  </div>
+                    <div class="spec-item full-width">
+                    <v-icon size="small" color="primary">mdi-engine</v-icon>
+                    <div class="spec-content">
+                        <div class="spec-label">Engine Capacity</div>
+                        <div class="spec-value">{{ vehicle.engine_capacity }}</div>
+                    </div>
+                    </div>
                 </div>
               </div>
+
 
               <v-divider class="my-4"></v-divider>
 
@@ -191,15 +224,15 @@
                       variant="outlined"
                       size="large"
                       block
-                      prepend-icon="mdi-calendar-check"
+                      prepend-icon="mdi-calendar-clock"
                       @click="handleBookTestDrive"
                     >
-                      Book Test Drive
+                      Reserve online
                     </v-btn>
                   </v-col>
                   <v-col cols="6">
                     <v-btn
-                      color="primary"
+                      color="success"
                       variant="outlined"
                       size="large"
                       block
@@ -212,40 +245,7 @@
                 </v-row>
               </div>
 
-              <v-divider class="my-4"></v-divider>
-
-              <!-- Additional Actions -->
-              <div class="additional-actions">
-                <v-btn
-                  variant="text"
-                  color="primary"
-                  prepend-icon="mdi-calendar-clock"
-                  size="small"
-                  @click="handleReserveOnline"
-                >
-                  Reserve Online
-                </v-btn>
-                <v-divider vertical class="mx-2"></v-divider>
-                <v-btn
-                  variant="text"
-                  color="primary"
-                  prepend-icon="mdi-file-pdf-box"
-                  size="small"
-                  @click="handleDownloadPDF"
-                >
-                  Download PDF
-                </v-btn>
-                <v-divider vertical class="mx-2"></v-divider>
-                <v-btn
-                  variant="text"
-                  color="primary"
-                  prepend-icon="mdi-share-variant"
-                  size="small"
-                  @click="handleShare"
-                >
-                  Share
-                </v-btn>
-              </div>
+        
             </v-card-text>
           </v-card>
         </v-col>
@@ -344,6 +344,13 @@ const handleShare = () => emit('share')
     }
   }
 }
+ .price-wrapper {
+     display: flex;
+     justify-content: space-between;
+     width: 100%;
+     gap: 1rem;
+ }
+
 
 .pricing-card {
   .price-section {
@@ -357,6 +364,8 @@ const handleShare = () => emit('share')
       font-size: 1.1rem;
       text-decoration: line-through;
       color: #999;
+      display: flex;
+    align-items: center;
     }
 
     .price-note {
@@ -410,8 +419,7 @@ const handleShare = () => emit('share')
 
   .additional-actions {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    margin-top: 1rem;
     flex-wrap: wrap;
 
     :deep(.v-btn) {
@@ -450,12 +458,19 @@ const handleShare = () => emit('share')
     }
   }
 
-  .pricing-card {
-    .price-section {
-      .current-price {
-        font-size: 2rem;
+  .price-wrapper {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      gap: 1rem;
+
+      .pricing-card {
+          .price-section {
+              .current-price {
+                  font-size: 2rem;
+              }
+          }
       }
-    }
   }
 
   .additional-actions {

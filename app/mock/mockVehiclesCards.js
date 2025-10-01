@@ -19,6 +19,7 @@ export const mockVehicles = [
         image: 'https://www.peugeot.ro/content/dam/peugeot/master/b2c/our-range/showroom/2008/offers/E_2008_TOP_OF_THE_LINE.png',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Peugeot_2021_logo.svg/200px-Peugeot_2021_logo.svg.png',
         imageCount: 8,
+        engine_capacity: '50 kWh',
         images: [
             'https://www.peugeot.ro/content/dam/peugeot/master/b2c/our-range/showroom/2008/offers/E_2008_TOP_OF_THE_LINE.png',
             'https://www.topgear.com/sites/default/files/2023/12/13-Peuegot-e-2008-review.jpg',
@@ -111,13 +112,14 @@ export const mockVehicles = [
         image: 'https://www.peugeot.ro/content/dam/peugeot/master/b2c/our-range/showroom/3008/2023-new-e-3008-/mobile/3008-ALLUREEV_M.jpg?imwidth=768',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Peugeot_2021_logo.svg/200px-Peugeot_2021_logo.svg.png',
         imageCount: 12,
+        engine_capacity: '1998 cc',
         images: [
             'https://www.peugeot.ro/content/dam/peugeot/master/b2c/our-range/showroom/3008/2023-new-e-3008-/mobile/3008-ALLUREEV_M.jpg?imwidth=768',
             'https://carupdater.com/carlibrary/armstrongprestige/large/999727345_01.jpg',
             'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Peugeot_e-3008_Automesse_Ludwigsburg_2024_IMG_1537.jpg/1200px-Peugeot_e-3008_Automesse_Ludwigsburg_2024_IMG_1537.jpg',
             'https://www.dubicars.com/images/43635c/w_1300x760/al-sayed-khamis-br-3/96d5346f-74e1-41fc-9eb6-be0429c44473.jpg',
         ],
-        hasSpecialOffer: false,
+        hasSpecialOffer: true,
         description: "This sophisticated 2023 PEUGEOT 3008 GT Line represents the pinnacle of French SUV design. Powered by an efficient 2.0L BlueHDi diesel engine producing 177 HP with AWD capability, it delivers commanding performance with remarkable fuel efficiency. The premium GT Line trim adds sporty elegance to this versatile family SUV, making every journey memorable.",
         specifications: [
             { label: 'Engine', value: '2.0 BlueHDi' },
@@ -202,6 +204,7 @@ export const mockVehicles = [
         image: 'https://www.peugeot.co.uk/content/dam/peugeot/master/b2c/our-range/showroom/208/2024-06-new-208-white-label/new-208-hybride-ice-white-label/208_ALLURE.png?imwidth=768',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Peugeot_2021_logo.svg/200px-Peugeot_2021_logo.svg.png',
         imageCount: 6,
+        engine_capacity: '1199 cc',
         images: [
             'https://www.peugeot.co.uk/content/dam/peugeot/master/b2c/our-range/showroom/208/2024-06-new-208-white-label/new-208-hybride-ice-white-label/208_ALLURE.png?imwidth=768',
             'https://i.ytimg.com/vi/KS8QIipw7Uo/maxresdefault.jpg',
@@ -210,7 +213,7 @@ export const mockVehicles = [
 
 
         ],
-        hasSpecialOffer: true,
+        hasSpecialOffer: false,
         description: "With its impressive electriDiscover urban sophistication in this dynamic 2024 PEUGEOT 208 Allure. This stylish hatchback combines eye-catching design with impressive efficiency, featuring a spirited 1.2L PureTech engine that delivers 100 HP while maintaining exceptional fuel economy. Perfect for city driving and beyond, it offers premium features typically found in larger vehicles.",
         specifications: [
             { label: 'Engine', value: '1.2 PureTech' },
@@ -291,6 +294,7 @@ export const mockVehicles = [
         drivetrain: 'AWD',
         vin: 'VF3MRFHUXPS345678',
         stockCode: 'PEU20235008GTP',
+        engine_capacity: '1598 cc',
         power: 225,
         image: 'https://m.atcdn.co.uk/vms/media/39ea919aa59b44c39857f2fb8302f555.jpg',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Peugeot_2021_logo.svg/200px-Peugeot_2021_logo.svg.png',
@@ -301,7 +305,7 @@ export const mockVehicles = [
             'https://web21st.imgix.net/assets/images/new-vehicles/peugeot/peugeot-2008-suv-2024-gt-premium-nera-black.png?w=600&auto=format'
 
         ],
-        hasSpecialOffer: false,
+        hasSpecialOffer: true,
         description: "Embrace versatility and innovation with this 2023 PEUGEOT 5008 GT Premium plug-in hybrid. This 7-seater SUV masterfully combines a powerful 225 HP hybrid system with luxurious amenities and exceptional space. With 59km of pure electric range and AWD confidence, it's the ultimate family vehicle for those who refuse to compromise on performance or efficiency.",
         specifications: [
             { label: 'System Power', value: '225 HP' },
@@ -386,6 +390,7 @@ export const mockVehicles = [
         image: 'https://www.peugeot.ro/content/dam/peugeot/master/b2c/our-range/showroom/new-508/mobile/508_ALLURE_TRIM_M.jpg?imwidth=768',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Peugeot_2021_logo.svg/200px-Peugeot_2021_logo.svg.png',
         imageCount: 9,
+        engine_capacity: '1998 cc',
         description: "This elegant 2022 PEUGEOT 508 Style redefines the executive sedan with its striking fastback silhouette and refined driving dynamics. The powerful 2.0L BlueHDi diesel engine delivers 160 HP with impressive efficiency, while the sophisticated interior and advanced technology create a premium driving environment that rivals German competitors.",
         images: [
             'https://www.peugeot.ro/content/dam/peugeot/master/b2c/our-range/showroom/new-508/mobile/508_ALLURE_TRIM_M.jpg?imwidth=768',
@@ -477,6 +482,7 @@ export const mockVehicles = [
         image: 'https://www.peugeot.ro/content/dam/peugeot/master/b2c/our-range/showroom/3008/2023-new-e-3008-/mobile/3008-ALLUREEV_M.jpg?imwidth=768',
         logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Peugeot_2021_logo.svg/200px-Peugeot_2021_logo.svg.png',
         imageCount: 12,
+        engine_capacity: '1598 cc',
         images: [
             'https://www.peugeot.ro/content/dam/peugeot/master/b2c/our-range/showroom/3008/2023-new-e-3008-/mobile/3008-ALLUREEV_M.jpg?imwidth=768',
             'https://ireland.apollo.olxcdn.com/v1/files/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbiI6Imgzc3NudG4zeG5xNi1BVVRPVklUUk8iLCJ3IjpbeyJmbiI6InE3bXo1M2JpZnB6ay1BVVRPVklUUk8iLCJzIjoiMTYiLCJhIjoiMCIsInAiOiIxMCwtMTAifV19.6Oy0b9OS5EVSDUbpygXkEFMxvyOsUvBj7qSKp4DNODk/image;s=5120x0;q=80',

@@ -1,4 +1,3 @@
-```vue
 <template>
     <nav class="header-navbar" height="64" flat>
         <div class="navbar-container">
@@ -9,7 +8,7 @@
                     alt="SalesPartner"
                     class="sp-logo"
                 />
-                <h4 class="sp-text">SalesPartner WebKit</h4>
+                <h4 class="sp-text">SalesPartner</h4>
             </div>
 
             <!-- Center: Navigation and Peugeot Logo -->

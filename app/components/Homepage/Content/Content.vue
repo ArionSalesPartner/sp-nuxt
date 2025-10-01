@@ -1,5 +1,5 @@
 <template>
-    <v-container>
+    <v-container fluid class="mx-auto">
         <h1 class="title">Discover autumn deals</h1>
         <p class="subtitle">Explore our exclusive offers on a wide range of vehicles this autumn. Meticulously inspected cars, well-maintained and in optimal working condition.</p>
         <v-row>
